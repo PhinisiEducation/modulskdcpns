@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Belajar & CAT Tryout SKD CPNS</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        /* Custom scrollbar untuk panel navigasi soal CAT */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Navbar Utama -->
+    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-blue-600 p-2 rounded-xl">
+                        <i class="fa-solid fa-graduation-cap text-xl text-white"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg tracking-tight block leading-none">CAT SKD CPNS</span>
+                        <span class="text-xs text-slate-400">Modul Materi & Simulasi BKN</span>
+                    </div>
+                </div>
+                
+                <!-- Menu Navigasi Tab -->
+                <nav class="flex space-x-2 sm:space-x-4">
+                    <button onclick="switchTab('modul')" id="tab-modul" class="px-3 py-2 sm:px-4 sm:py-2 rounded-xl text-sm font-semibold transition-all bg-blue-600 text-white shadow-sm flex items-center gap-2">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>Modul & Contoh</span>
+                    </button>
+                    <button onclick="switchTab('tryout')" id="tab-tryout" class="px-3 py-2 sm:px-4 sm:py-2 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:bg-slate-800 hover:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-laptop-code"></i>
+                        <span>Simulasi CAT</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ==========================================
+             BAGIAN 1: MODUL PEMBELAJARAN & CONTOH SOAL
+             ========================================== -->
+        <section id="view-modul" class="space-y-6">
+            <!-- Banner Info Passing Grade -->
+            <div class="bg-gradient-to-r from-blue-700 to-indigo-800 rounded-2xl p-6 sm:p-8 text-white shadow-md">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                    <div>
+                        <span class="inline-block px-3 py-1 bg-blue-500/30 border border-blue-400/30 rounded-full text-xs font-semibold uppercase tracking-wider mb-2">Kisi-Kisi Resmi PermenPAN-RB</span>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold">Panduan Lengkap SKD CPNS</h1>
+                        <p class="text-blue-100 text-sm sm:text-base mt-1">Pelajari materi inti, bedah contoh soal HOTS, dan uji kemampuanmu di simulasi CAT.</p>
+                    </div>
+                    <button onclick="switchTab('tryout')" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-5 py-3 rounded-xl shadow-lg transition transform hover:-translate-y-0.5 flex items-center gap-2 shrink-0">
+                        <i class="fa-solid fa-play"></i> Mulai Tryout CAT
+                    </button>
+                </div>
+
+                <!-- Kartu Passing Grade -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-4">
+                        <div class="text-blue-200 text-xs font-semibold uppercase">TWK (Wawasan Kebangsaan)</div>
+                        <div class="text-2xl font-extrabold mt-1">PG: 65 <span class="text-sm font-normal text-blue-200">/ 150</span></div>
+                        <div class="text-xs text-blue-100 mt-1">30 Soal • Benar +5, Salah 0</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-4">
+                        <div class="text-blue-200 text-xs font-semibold uppercase">TIU (Intelegensia Umum)</div>
+                        <div class="text-2xl font-extrabold mt-1">PG: 80 <span class="text-sm font-normal text-blue-200">/ 175</span></div>
+                        <div class="text-xs text-blue-100 mt-1">35 Soal • Benar +5, Salah 0</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-4">
+                        <div class="text-blue-200 text-xs font-semibold uppercase">TKP (Karakteristik Pribadi)</div>
+                        <div class="text-2xl font-extrabold mt-1">PG: 166 <span class="text-sm font-normal text-blue-200">/ 225</span></div>
+                        <div class="text-xs text-blue-100 mt-1">45 Soal • Skala Poin 1 s.d. 5</div>
+                    </div>
+                    <div class="bg-emerald-500/20 border border-emerald-400/30 rounded-xl p-4">
+                        <div class="text-emerald-200 text-xs font-semibold uppercase">Total Standar BKN</div>
+                        <div class="text-2xl font-extrabold mt-1">110 Soal <span class="text-sm font-normal text-emerald-200">/ 550</span></div>
+                        <div class="text-xs text-emerald-100 mt-1">Waktu: 100 Menit (54 dtk/soal)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-Navigasi Materi (TWK, TIU, TKP) -->
+            <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+                <button onclick="filterMateri('twk')" id="btn-mat-twk" class="mat-btn px-4 py-2 rounded-xl font-bold text-sm bg-slate-900 text-white transition">
+                    1. Materi & Contoh TWK
+                </button>
+                <button onclick="filterMateri('tiu')" id="btn-mat-tiu" class="mat-btn px-4 py-2 rounded-xl font-bold text-sm bg-white text-slate-600 hover:bg-slate-200 transition">
+                    2. Materi & Contoh TIU
+                </button>
+                <button onclick="filterMateri('tkp')" id="btn-mat-tkp" class="mat-btn px-4 py-2 rounded-xl font-bold text-sm bg-white text-slate-600 hover:bg-slate-200 transition">
+                    3. Materi & Contoh TKP
+                </button>
+            </div>
+
+            <!-- Konten Materi TWK -->
+            <div id="materi-twk" class="materi-panel space-y-6">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-red-100 text-red-600 flex items-center justify-center text-sm font-extrabold">TWK</span>
+                        Kisi-Kisi Materi Inti Tes Wawasan Kebangsaan
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                            <h3 class="font-bold text-slate-800 mb-1"><i class="fa-solid fa-flag text-red-500 mr-2"></i>Nasionalisme</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">Kemampuan mewujudkan kepentingan nasional melalui cita-cita dan tujuan yang sama dengan tetap mempertahankan identitas nasional serta terbuka secara selektif terhadap budaya global.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                            <h3 class="font-bold text-slate-800 mb-1"><i class="fa-solid fa-scale-balanced text-blue-500 mr-2"></i>Integritas</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">Konsistensi antara tindakan dengan nilai dan prinsip jabatan publik: jujur, antikorupsi, menolak gratifikasi, dan bebas dari konflik kepentingan (*conflict of interest*).</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                            <h3 class="font-bold text-slate-800 mb-1"><i class="fa-solid fa-shield-halved text-emerald-500 mr-2"></i>Bela Negara</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">5 Nilai Dasar Bela Negara: Cinta Tanah Air, Sadar Berbangsa & Bernegara, Setia pada Pancasila, Rela Berkorban, serta Kemampuan Awal Bela Negara sesuai profesi masing-masing.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                            <h3 class="font-bold text-slate-800 mb-1"><i class="fa-solid fa-landmark text-amber-500 mr-2"></i>Pilar Negara & Bahasa Negara</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">Pengamalan butir Pancasila dalam studi kasus, pasal-pasal krusial UUD 1945 pasca-amandemen, Bhinneka Tunggal Ika, NKRI, serta kaidah Bahasa Indonesia baku (EYD V & kalimat efektif).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contoh Soal TWK -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+                    <h3 class="text-lg font-bold text-slate-900">Contoh Soal & Pembahasan TWK</h3>
+                    
+                    <div class="p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+                        <span class="px-2.5 py-1 bg-red-100 text-red-700 text-xs font-bold rounded-lg">Penalaran Pancasila & Integritas</span>
+                        <p class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
+                            Pak Andi adalah seorang Pejabat Pembuat Komitmen (PPK). Saat proses tender pengadaan barang, sahabat dekatnya menawarkan sejumlah uang sebagai "tanda terima kasih" jika perusahaannya dimenangkan, meskipun spesifikasi barangnya sedikit di bawah standar. Pak Andi menolak tegas dan memenangkan vendor lain yang memenuhi kualifikasi secara objektif. Sikap Pak Andi mencerminkan pengamalan Pancasila sila ke-... dan nilai integritas...
+                        </p>
+                        <ul class="text-sm text-slate-700 space-y-1 pl-2">
+                            <li>A. Sila ke-2; Jujur</li>
+                            <li>B. Sila ke-3; Mandiri</li>
+                            <li>C. Sila ke-4; Adil</li>
+                            <li class="font-bold text-emerald-700">D. Sila ke-5; Berani dan Adil (Kunci)</li>
+                            <li>E. Sila ke-1; Tanggung Jawab</li>
+                        </ul>
+                        <div class="pt-2">
+                            <button onclick="togglePembahasan('pemb-twk-1')" class="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1">
+                                <i class="fa-solid fa-lightbulb"></i> Lihat/Sembunyikan Pembahasan
+                            </button>
+                            <div id="pemb-twk-1" class="mt-2 p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-sm text-slate-700">
+                                <strong>Pembahasan:</strong> Menolak suap demi menjaga keadilan bagi seluruh peserta tender dan tidak menyalahgunakan wewenang jabatan publik untuk kepentingan pribadi/kerabat merupakan perwujudan keadilan sosial (<strong>Sila ke-5</strong>) serta menunjukkan sikap <strong>berani dan adil</strong>.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+                        <span class="px-2.5 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded-lg">Bahasa Negara (Kalimat Efektif)</span>
+                        <p class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
+                            Perhatikan kalimat berikut: <em>"Bagi seluruh para peserta seleksi CPNS diwajibkan untuk hadir 60 menit sebelum ujian dimulai agar supaya dapat melakukan registrasi."</em><br>
+                            Perbaikan yang tepat agar kalimat tersebut menjadi kalimat efektif adalah...
+                        </p>
+                        <ul class="text-sm text-slate-700 space-y-1 pl-2">
+                            <li>A. Menghilangkan kata <em>bagi</em> dan <em>untuk</em></li>
+                            <li>B. Menghilangkan kata <em>bagi</em>, <em>para</em>, dan <em>agar</em></li>
+                            <li>C. Mengganti kata <em>diwajibkan</em> menjadi <em>wajib</em></li>
+                            <li>D. Menghilangkan kata <em>seluruh</em> dan <em>agar supaya</em></li>
+                            <li class="font-bold text-emerald-700">E. Menghilangkan kata <em>bagi</em>, <em>para</em>, <em>untuk</em>, dan <em>supaya</em> (Kunci)</li>
+                        </ul>
+                        <div class="pt-2">
+                            <button onclick="togglePembahasan('pemb-twk-2')" class="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1">
+                                <i class="fa-solid fa-lightbulb"></i> Lihat/Sembunyikan Pembahasan
+                            </button>
+                            <div id="pemb-twk-2" class="mt-2 p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-sm text-slate-700">
+                                <strong>Pembahasan:</strong> Preposisi <em>bagi</em> di awal kalimat mengaburkan subjek; <em>seluruh</em> dan <em>para</em> adalah jamak ganda (pleonasme); preposisi <em>untuk</em> setelah <em>diwajibkan</em> tidak diperlukan; <em>agar</em> dan <em>supaya</em> adalah konjungsi bersinonim. Kalimat efektif: <em>"Seluruh peserta seleksi CPNS diwajibkan hadir 60 menit sebelum ujian dimulai agar dapat melakukan registrasi."</em>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Konten Materi TIU -->
+            <div id="materi-tiu" class="materi-panel hidden space-y-6">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-sm font-extrabold">TIU</span>
+                        Kisi-Kisi Materi Inti Tes Intelegensia Umum
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                            <h3 class="font-bold text-slate-800 mb-1"><i class="fa-solid fa-comments text-blue-500 mr-2"></i>Kemampuan Verbal</h3>
+                            <ul class="text-sm text-slate-600 list-disc pl-5 space-y-1">
+                                <li><strong>Analogi:</strong> Padanan hubungan kata (fungsi, sebab-akibat, urutan).</li>
+                                <li><strong>Silogisme:</strong> Penarikan kesimpulan logis (Modus Ponens, Tollens, Kuantor).</li>
+                                <li><strong>Analitis:</strong> Penalaran aturan posisi duduk, jadwal, dan syarat.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                            <h3 class="font-bold text-slate-800 mb-1"><i class="fa-solid fa-calculator text-indigo-500 mr-2"></i>Kemampuan Numerik</h3>
+                            <ul class="text-sm text-slate-600 list-disc pl-5 space-y-1">
+                                <li><strong>Berhitung Cepat:</strong> Pecahan, desimal, persen, aljabar dasar.</li>
+                                <li><strong>Deret Angka:</strong> Pola aritmatika, geometri, larik, dan Fibonacci.</li>
+                                <li><strong>Perbandingan & Cerita:</strong> Senilai/berbalik nilai, JKW, untung-rugi.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                            <h3 class="font-bold text-slate-800 mb-1"><i class="fa-solid fa-shapes text-purple-500 mr-2"></i>Kemampuan Figural</h3>
+                            <ul class="text-sm text-slate-600 list-disc pl-5 space-y-1">
+                                <li><strong>Analogi Gambar:</strong> Perubahan bentuk/rotasi dua pasang gambar.</li>
+                                <li><strong>Ketidaksamaan:</strong> Mencari 1 gambar yang polanya berbeda.</li>
+                                <li><strong>Serial Gambar:</strong> Melanjutkan urutan pola pencerminan/rotasi.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contoh Soal TIU -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+                    <h3 class="text-lg font-bold text-slate-900">Contoh Soal & Pembahasan TIU</h3>
+                    
+                    <div class="p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+                        <span class="px-2.5 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded-lg">Verbal - Silogisme</span>
+                        <p class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
+                            Semua pegawai negeri sipil harus memiliki integritas tinggi. Sebagian warga Desa Sukamaju adalah pegawai negeri sipil. Kesimpulan yang paling tepat adalah...
+                        </p>
+                        <ul class="text-sm text-slate-700 space-y-1 pl-2">
+                            <li>A. Semua warga Desa Sukamaju memiliki integritas tinggi.</li>
+                            <li>B. Sebagian warga Desa Sukamaju tidak memiliki integritas tinggi.</li>
+                            <li class="font-bold text-emerald-700">C. Sebagian warga Desa Sukamaju harus memiliki integritas tinggi. (Kunci)</li>
+                            <li>D. Semua yang memiliki integritas tinggi adalah warga Desa Sukamaju.</li>
+                            <li>E. Warga Desa Sukamaju yang bukan PNS tidak memiliki integritas tinggi.</li>
+                        </ul>
+                        <div class="mt-2 p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-sm text-slate-700">
+                            <strong>Pembahasan:</strong> Premis 1 (Semua P &rarr; Q) dan Premis 2 (Sebagian R adalah P). Coret term tengah (P), maka kesimpulan yang sah adalah <strong>Sebagian R &rarr; Q</strong> (Sebagian warga Desa Sukamaju harus memiliki integritas tinggi).
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+                        <span class="px-2.5 py-1 bg-indigo-100 text-indigo-700 text-xs font-bold rounded-lg">Numerik - Perbandingan Berbalik Nilai</span>
+                        <p class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
+                            Sebuah proyek direncanakan selesai dalam 40 hari oleh 15 orang pekerja. Setelah bekerja 12 hari, proyek terhenti 7 hari karena cuaca buruk. Agar selesai tepat waktu sesuai rencana awal, berapa tambahan pekerja yang dibutuhkan?
+                        </p>
+                        <ul class="text-sm text-slate-700 space-y-1 pl-2">
+                            <li>A. 3 orang</li>
+                            <li>B. 4 orang</li>
+                            <li class="font-bold text-emerald-700">C. 5 orang (Kunci)</li>
+                            <li>D. 6 orang</li>
+                            <li>E. 7 orang</li>
+                        </ul>
+                        <div class="mt-2 p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-sm text-slate-700">
+                            <strong>Rumus Cepat:</strong> Tambahan Pekerja = (Pekerja Awal &times; Hari Berhenti) / Sisa Hari.<br>
+                            Sisa hari = 40 - 12 - 7 = 21 hari.<br>
+                            Tambahan = (15 &times; 7) / 21 = 105 / 21 = <strong>5 orang</strong>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Konten Materi TKP -->
+            <div id="materi-tkp" class="materi-panel hidden space-y-6">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm font-extrabold">TKP</span>
+                        6 Aspek & Trik Memilih Skor 5 pada TKP
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                            <h3 class="font-bold text-slate-800 mb-1">1. Pelayanan Publik</h3>
+                            <p class="text-sm text-slate-600">Pilih opsi yang paling mengutamakan kepuasan masyarakat dengan ramah, cepat, dan solutif tanpa melanggar SOP.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                            <h3 class="font-bold text-slate-800 mb-1">2. Jejaring Kerja</h3>
+                            <p class="text-sm text-slate-600">Pilih opsi yang menonjolkan kolaborasi, komunikasi terbuka, dan sinergi positif antarrekan kerja maupun lintas instansi.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                            <h3 class="font-bold text-slate-800 mb-1">3. Sosial Budaya</h3>
+                            <p class="text-sm text-slate-600">Pilih opsi yang menghargai keberagaman adat/agama, tidak diskriminatif, dan aktif beradaptasi di lingkungan baru.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                            <h3 class="font-bold text-slate-800 mb-1">4. Teknologi Informasi (TIK)</h3>
+                            <p class="text-sm text-slate-600">Pilih opsi yang antusias mempelajari sistem digital baru serta mengajak rekan lain memanfaatkannya untuk efisiensi.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                            <h3 class="font-bold text-slate-800 mb-1">5. Profesionalisme</h3>
+                            <p class="text-sm text-slate-600">Pilih opsi yang fokus menyelesaikan tanggung jawab utama meski di bawah tekanan, dan tidak mencampuradukkan urusan pribadi.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                            <h3 class="font-bold text-slate-800 mb-1">6. Anti Radikalisme</h3>
+                            <p class="text-sm text-slate-600">Pilih opsi yang menjaga netralitas ASN, menolak paham ekstrem/intoleran, dan melakukan edukasi/pelaporan sesuai prosedur.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contoh Soal TKP -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+                    <h3 class="text-lg font-bold text-slate-900">Contoh Soal & Pemetaan Skor TKP</h3>
+                    <div class="p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+                        <span class="px-2.5 py-1 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-lg">Pelayanan Publik & Profesionalisme</span>
+                        <p class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
+                            Anda bertugas di loket pelayanan terpadu. Menjelang jam istirahat siang, antrean masih cukup panjang. Tiba-tiba seorang lansia datang dan tampak kebingungan mengisi formulir permohonan, sementara rekan kerja Anda di loket sebelah sudah bersiap pergi makan siang. Apa yang akan Anda lakukan?
+                        </p>
+                        <ul class="text-sm text-slate-700 space-y-1.5 pl-2">
+                            <li><strong>A (Poin 1):</strong> Meminta lansia tersebut menunggu hingga jam istirahat selesai karena loket akan segera ditutup.</li>
+                            <li><strong>B (Poin 2):</strong> Memberikan brosur panduan pengisian formulir dan memintanya membaca dengan teliti di ruang tunggu.</li>
+                            <li><strong>C (Poin 4):</strong> Membantu lansia tersebut mengisi formulir dengan cepat sebelum Anda beristirahat, lalu mengarahkannya ke nomor antrean.</li>
+                            <li><strong>D (Poin 3):</strong> Tetap melayani antrean yang ada dan meminta satpam untuk membantu lansia tersebut mengisi formulir.</li>
+                            <li class="font-bold text-emerald-700"><strong>E (Poin 5):</strong> Menunda jam istirahat Anda sejenak untuk membantu lansia tersebut hingga proses pengisian selesai dan memastikan ia terlayani dengan baik.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             BAGIAN 2: SIMULASI TRYOUT CAT SKD CPNS
+             ========================================== -->
+        <section id="view-tryout" class="hidden">
+            
+            <!-- Layar Persiapan Sebelum Mulai Ujian -->
+            <div id="cat-intro" class="max-w-2xl mx-auto bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-200 text-center space-y-6">
+                <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mx-auto text-3xl">
+                    <i class="fa-solid fa-desktop"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-900">Simulasi CAT SKD CPNS (Standar BKN)</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-2">
+                        Simulasi ini dirancang menyerupai tampilan ujian CAT BKN dengan proporsi soal TWK, TIU, dan TKP standar HOTS terbaru.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-left space-y-2 text-sm">
+                    <div class="flex justify-between py-1 border-b border-slate-200">
+                        <span class="text-slate-500">Jumlah Soal Simulasi:</span>
+                        <span class="font-bold text-slate-800">15 Soal (5 TWK, 5 TIU, 5 TKP)</span>
+                    </div>
+                    <div class="flex justify-between py-1 border-b border-slate-200">
+                        <span class="text-slate-500">Alokasi Waktu (54 dtk/soal):</span>
+                        <span class="font-bold text-slate-800">13 Menit 30 Detik</span>
+                    </div>
+                    <div class="flex justify-between py-1 border-b border-slate-200">
+                        <span class="text-slate-500">Target Passing Grade Konversi:</span>
+                        <span class="font-bold text-emerald-600">TWK &ge; 65 | TIU &ge; 80 | TKP &ge; 166</span>
+                    </div>
+                    <div class="flex justify-between py-1">
+                        <span class="text-slate-500">Sistem Penilaian:</span>
+                        <span class="font-bold text-slate-800">Otomatis + Pembahasan Lengkap</span>
+                    </div>
+                </div>
+
+                <button onclick="startExam()" class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg transition transform hover:-translate-y-0.5 text-base flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-play-circle"></i> Mulai Ujian Sekarang
+                </button>
+            </div>
+
+            <!-- Layar Aktif Ujian CAT -->
+            <div id="cat-exam" class="hidden space-y-4">
+                <!-- Header Status CAT (Subtes, Timer, Selesai) -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap justify-between items-center gap-4">
+                    <div class="flex items-center gap-3">
+                        <span id="cat-badge-subtes" class="px-3 py-1.5 rounded-xl bg-red-100 text-red-700 font-extrabold text-xs sm:text-sm">
+                            TWK - Tes Wawasan Kebangsaan
+                        </span>
+                        <span class="text-sm font-semibold text-slate-500">
+                            Soal <span id="cat-current-num" class="text-slate-900 font-bold">1</span> dari <span id="cat-total-num">15</span>
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="bg-slate-900 text-white px-4 py-2 rounded-xl flex items-center gap-2 font-mono font-bold text-base sm:text-lg shadow-inner">
+                            <i class="fa-regular fa-clock text-amber-400"></i>
+                            <span id="cat-timer">13:30</span>
+                        </div>
+                        <button onclick="openFinishModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-sm shadow transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-check-double"></i> <span class="hidden sm:inline">Selesai Ujian</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid Utama CAT: Area Soal (Kiri) & Navigasi Nomor (Kanan) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Area Soal -->
+                    <div class="lg:col-span-8 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between min-h-[420px]">
+                        <div>
+                            <div id="cat-question-text" class="text-base sm:text-lg text-slate-800 font-medium leading-relaxed mb-6">
+                                <!-- Teks soal dirender via JS -->
+                            </div>
+
+                            <!-- Pilihan Jawaban -->
+                            <div id="cat-options-container" class="space-y-3">
+                                <!-- Opsi A-E dirender via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Tombol Navigasi Bawah -->
+                        <div class="flex flex-wrap justify-between items-center gap-3 pt-6 mt-6 border-t border-slate-100">
+                            <button onclick="prevQuestion()" id="btn-prev" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition flex items-center gap-2 disabled:opacity-40">
+                                <i class="fa-solid fa-arrow-left"></i> Sebelumnya
+                            </button>
+
+                            <button onclick="clearAnswer()" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-red-50 hover:text-red-600 hover:border-red-200 text-slate-500 font-semibold text-sm transition">
+                                Hapus Pilihan
+                            </button>
+
+                            <button onclick="nextQuestion()" id="btn-next" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow transition flex items-center gap-2">
+                                Simpan & Lanjutkan <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Panel Navigasi Nomor Soal (Ala CAT BKN) -->
+                    <div class="lg:col-span-4 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 h-fit">
+                        <h3 class="font-bold text-slate-800 text-sm mb-3 flex items-center justify-between">
+                            <span>Navigasi Nomor Soal</span>
+                            <span id="cat-answered-count" class="text-xs font-semibold px-2.5 py-0.5 bg-blue-50 text-blue-600 rounded-full">0/15 Terjawab</span>
+                        </h3>
+                        
+                        <div id="cat-number-grid" class="grid grid-cols-5 gap-2 mb-4">
+                            <!-- Tombol nomor 1-15 dirender via JS -->
+                        </div>
+
+                        <div class="border-t border-slate-100 pt-3 space-y-1.5 text-xs text-slate-600">
+                            <div class="flex items-center gap-2">
+                                <span class="w-4 h-4 rounded bg-emerald-500 inline-block"></span> Sudah Dijawab
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-4 h-4 rounded bg-red-500 inline-block"></span> Belum Dijawab
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-4 h-4 rounded ring-2 ring-blue-600 bg-white inline-block"></span> Posisi Soal Aktif
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Layar Hasil Ujian & Pembahasan Lengkap -->
+            <div id="cat-result" class="hidden space-y-6">
+                <!-- Banner Status Kelulusan Passing Grade -->
+                <div id="result-banner" class="rounded-2xl p-6 sm:p-8 text-white shadow-lg">
+                    <!-- Diisi via JS -->
+                </div>
+
+                <!-- Rincian Skor per Subtes -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold uppercase text-slate-400">Skor TWK</span>
+                            <span id="res-twk-status" class="text-xs font-bold px-2 py-0.5 rounded-full"></span>
+                        </div>
+                        <div class="text-3xl font-extrabold text-slate-900"><span id="res-twk-score">0</span> <span class="text-sm font-normal text-slate-400">/ 150</span></div>
+                        <div class="text-xs text-slate-500 mt-1">Ambang Batas (PG): <strong>65</strong></div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold uppercase text-slate-400">Skor TIU</span>
+                            <span id="res-tiu-status" class="text-xs font-bold px-2 py-0.5 rounded-full"></span>
+                        </div>
+                        <div class="text-3xl font-extrabold text-slate-900"><span id="res-tiu-score">0</span> <span class="text-sm font-normal text-slate-400">/ 175</span></div>
+                        <div class="text-xs text-slate-500 mt-1">Ambang Batas (PG): <strong>80</strong></div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold uppercase text-slate-400">Skor TKP</span>
+                            <span id="res-tkp-status" class="text-xs font-bold px-2 py-0.5 rounded-full"></span>
+                        </div>
+                        <div class="text-3xl font-extrabold text-slate-900"><span id="res-tkp-score">0</span> <span class="text-sm font-normal text-slate-400">/ 225</span></div>
+                        <div class="text-xs text-slate-500 mt-1">Ambang Batas (PG): <strong>166</strong></div>
+                    </div>
+
+                    <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-sm">
+                        <div class="text-xs font-bold uppercase text-slate-400 mb-2">Total Skor Akhir</div>
+                        <div class="text-3xl font-extrabold text-amber-400"><span id="res-total-score">0</span> <span class="text-sm font-normal text-slate-400">/ 550</span></div>
+                        <div class="mt-3">
+                            <button onclick="resetExam()" class="w-full py-2 bg-blue-600 hover:bg-blue-500 rounded-xl text-xs font-bold transition">
+                                <i class="fa-solid fa-rotate-right mr-1"></i> Ulangi Simulasi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pembahasan Detail Semua Soal -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+                        <h3 class="text-xl font-extrabold text-slate-900">Evaluasi Jawaban & Pembahasan Lengkap</h3>
+                        <span class="text-xs text-slate-500">Skor konversi otomatis disetarakan dengan bobot 110 soal BKN</span>
+                    </div>
+                    <div id="result-review-list" class="space-y-6">
+                        <!-- Daftar pembahasan dirender via JS -->
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Custom Modal Konfirmasi Selesai Ujian (Pengganti confirm()) -->
+    <div id="finish-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900">Akhiri Simulasi Ujian?</h3>
+            <p id="modal-warning-text" class="text-sm text-slate-600 leading-relaxed">
+                Apakah Anda yakin ingin menyelesaikan sesi ujian ini dan melihat hasil perhitungan Passing Grade?
+            </p>
+            <div class="flex justify-end gap-3 pt-2">
+                <button onclick="closeFinishModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                    Batal, Kembali
+                </button>
+                <button onclick="submitExam()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition">
+                    Ya, Selesai & Nilai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
+            Modul Pembelajaran & Simulasi CAT SKD CPNS • Dirancang sesuai kisi-kisi standar BKN & PermenPAN-RB.
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         JAVASCRIPT: DATA BANK SOAL & LOGIKA CAT
+         ========================================== -->
+    <script>
+        // Bank Soal Simulasi Tryout SKD (15 Soal HOTS Standar BKN: 5 TWK, 5 TIU, 5 TKP)
+        const questions = [
+            // --- TWK (1 - 5) ---
+            {
+                id: 1,
+                subtes: "TWK",
+                subtesLabel: "TWK - Nasionalisme",
+                question: "Di era digital, arus informasi lintas negara masuk tanpa batas sehingga budaya asing sangat mudah memengaruhi generasi muda. Di sisi lain, sebagian kelompok masyarakat merespons hal ini dengan sikap tertutup dan menolak segala bentuk modernisasi atas nama menjaga kemurnian budaya lokal. Jika ditinjau dari perspektif Nasionalisme Pancasila, sikap yang paling tepat adalah...",
+                options: [
+                    "Menerima seluruh budaya global agar bangsa Indonesia tidak tertinggal dalam pergaulan internasional.",
+                    "Menutup akses budaya asing secara ketat demi mempertahankan jati diri bangsa yang luhur.",
+                    "Melakukan filtrasi budaya asing menggunakan nilai-nilai Pancasila sebagai pedoman selektif.",
+                    "Mengganti budaya lokal yang dianggap kuno dengan budaya modern yang lebih relevan.",
+                    "Membiarkan masyarakat memilih sendiri budaya yang disukai sebagai wujud kebebasan berdemokrasi."
+                ],
+                correct: 2, // C
+                explanation: "Nasionalisme Pancasila bersifat terbuka dan selektif. Budaya asing tidak ditolak mentah-mentah (chauvinisme) maupun diterima tanpa filter, melainkan disaring menggunakan nilai-nilai Pancasila sebagai kepribadian bangsa."
+            },
+            {
+                id: 2,
+                subtes: "TWK",
+                subtesLabel: "TWK - Integritas",
+                question: "Rina adalah seorang auditor internal pemerintah. Saat memeriksa laporan keuangan sebuah dinas, ia menemukan adanya selisih anggaran perjalanan dinas fiktif sebesar Rp50 juta. Kepala dinas tersebut adalah paman Rina yang dulu membiayai kuliahnya. Pamannya meminta Rina menutup temuan tersebut demi nama baik keluarga. Rina tetap mencatat temuan tersebut dalam Laporan Hasil Pemeriksaan (LHP). Tindakan Rina menunjukkan integritas dalam dimensi...",
+                options: [
+                    "Konsistensi antara ucapan dan keyakinan pribadi",
+                    "Kepatuhan terhadap hukum tanpa memandang konflik kepentingan",
+                    "Keberanian mengambil risiko demi popularitas instansi",
+                    "Loyalitas penuh terhadap pimpinan tertinggi di instansi",
+                    "Empati sosial terhadap kondisi ekonomi kerabat dekat"
+                ],
+                correct: 1, // B
+                explanation: "Inti dari integritas dalam jabatan publik adalah menempatkan kepentingan hukum dan negara di atas hubungan kekerabatan atau balas budi pribadi (menghindari conflict of interest)."
+            },
+            {
+                id: 3,
+                subtes: "TWK",
+                subtesLabel: "TWK - Bela Negara",
+                question: "Pasal 27 ayat (3) UUD NRI Tahun 1945 menyatakan bahwa 'Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara.' Wujud implementasi pasal tersebut bagi seorang mahasiswa di masa damai adalah...",
+                options: [
+                    "Mengikuti pelatihan wajib militer secara sukarela di perbatasan negara.",
+                    "Mengembangkan riset teknologi tepat guna untuk kemandirian industri nasional.",
+                    "Melakukan demonstrasi besar-besaran setiap kali pemerintah mengeluarkan kebijakan baru.",
+                    "Memboikot seluruh produk luar negeri yang beredar di pasar domestik.",
+                    "Mengawasi kinerja aparat penegak hukum dengan cara memviralkan pelanggaran di media sosial."
+                ],
+                correct: 1, // B
+                explanation: "Bela negara tidak selalu berarti angkat senjata. Bagi mahasiswa, berkontribusi sesuai keilmuan dan kapasitas intelektualnya untuk kemajuan dan kemandirian bangsa adalah wujud nyata pengabdian sesuai profesi."
+            },
+            {
+                id: 4,
+                subtes: "TWK",
+                subtesLabel: "TWK - Pilar Negara",
+                question: "Keberagaman suku, agama, ras, dan antargolongan di Indonesia merupakan kekayaan sekaligus potensi kerawanan konflik. Semboyan Bhinneka Tunggal Ika berfungsi sebagai instrumen pemersatu bangsa karena mengandung makna filosofis...",
+                options: [
+                    "Menyeragamkan seluruh perbedaan budaya agar tercipta stabilitas nasional yang permanen.",
+                    "Mengakui realitas kemajemukan sebagai kodrat sekaligus mengikatnya dalam satu kesatuan tujuan berbangsa.",
+                    "Memberikan hak istimewa kepada kelompok mayoritas untuk mengatur tata kehidupan bermasyarakat.",
+                    "Menghapuskan identitas kedaerahan demi memperkuat identitas nasional yang tunggal.",
+                    "Memisahkan wilayah administratif berdasarkan kesamaan latar belakang budaya masyarakatnya."
+                ],
+                correct: 1, // B
+                explanation: "Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu jua—menghargai keberagaman tanpa menyeragamkannya, namun tetap terikat dalam satu tujuan nasional NKRI."
+            },
+            {
+                id: 5,
+                subtes: "TWK",
+                subtesLabel: "TWK - Bahasa Negara",
+                question: "Cermati penulisan kata dan tanda baca dalam kalimat berikut!\n(1) Prof. Dr. Hendra Wijaya, M.Si. resmi dilantik sebagai kepala badan riset nasional.\n(2) Para menteri-menteri menghadiri rapat terbatas di Istana Merdeka.\n(3) Saya membeli jeruk bali, gula jawa, dan pisang ambon di pasar.\n(4) Aktivitas ekspor-impor di pelabuhan berjalan lancar selama triwulan pertama.\nKalimat yang penulisan ejaannya sesuai dengan kaidah EYD V ditunjukkan oleh nomor...",
+                options: [
+                    "(1) dan (2)",
+                    "(1) dan (3)",
+                    "(2) dan (4)",
+                    "(3) dan (4)",
+                    "(1) dan (4)"
+                ],
+                correct: 3, // D
+                explanation: "Kalimat (1) salah karena nama jabatan yang diikuti nama instansi harus kapital (Kepala Badan Riset Nasional). Kalimat (2) salah karena jamak ganda ('para' dan 'menteri-menteri'). Kalimat (3) benar karena nama jenis dengan nama geografis ditulis huruf kecil. Kalimat (4) benar sesuai EYD V."
+            },
+
+            // --- TIU (6 - 10) ---
+            {
+                id: 6,
+                subtes: "TIU",
+                subtesLabel: "TIU - Verbal (Analogi)",
+                question: "ARCHITECT : BLUEPRINT = ... : ...",
+                options: [
+                    "Composer : Symphony",
+                    "Chef : Recipe",
+                    "Painter : Canvas",
+                    "Carpenter : Wood",
+                    "Doctor : Medicine"
+                ],
+                correct: 1, // B
+                explanation: "Hubungan analogi: Profesi : Panduan/rancangan teknis yang dibuat/digunakan sebelum menghasilkan produk akhir. Architect (arsitek) membuat blueprint (cetak biru); Chef (koki) menggunakan recipe (resep)."
+            },
+            {
+                id: 7,
+                subtes: "TIU",
+                subtesLabel: "TIU - Verbal (Silogisme)",
+                question: "Jika hujan turun deras, maka jalanan di depan kantor tergenang air. Jika jalanan di depan kantor tergenang air, maka beberapa pegawai datang terlambat. Hari ini tidak ada satu pun pegawai yang datang terlambat. Kesimpulan yang valid adalah...",
+                options: [
+                    "Hari ini hujan turun tidak terlalu deras.",
+                    "Jalanan di depan kantor tergenang air meskipun tidak hujan.",
+                    "Hari ini hujan tidak turun deras.",
+                    "Beberapa pegawai datang tepat waktu karena jalanan kering.",
+                    "Hari ini tidak hujan sama sekali."
+                ],
+                correct: 2, // C
+                explanation: "Premis: P -> Q dan Q -> R, maka P -> R. Fakta: Tidak ada pegawai terlambat (~R, negasi dari 'beberapa terlambat'). Dengan Modus Tollens: P -> R, ~R, maka kesimpulannya ~P (Hari ini hujan tidak turun deras)."
+            },
+            {
+                id: 8,
+                subtes: "TIU",
+                subtesLabel: "TIU - Numerik (Deret Angka)",
+                question: "Tentukan angka yang tepat untuk melengkapi deret berikut:\n3, 4, 7, 11, 18, 29, 47, ...",
+                options: [
+                    "65",
+                    "72",
+                    "76",
+                    "81",
+                    "84"
+                ],
+                correct: 2, // C
+                explanation: "Pola deret Fibonacci (penjumlahan dua suku sebelumnya menghasilkan suku berikutnya): 3+4=7, 4+7=11, 7+11=18, 11+18=29, 18+29=47, maka 29 + 47 = 76."
+            },
+            {
+                id: 9,
+                subtes: "TIU",
+                subtesLabel: "TIU - Numerik (Berhitung)",
+                question: "Hasil operasi hitung dari (0,75 × 16 + 25% × 48) ÷ (3/4 × 8) adalah...",
+                options: [
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6"
+                ],
+                correct: 2, // C
+                explanation: "Pembilang: (3/4 × 16) + (1/4 × 48) = 12 + 12 = 24. Penyebut: 3/4 × 8 = 6. Maka hasil akhirnya adalah 24 ÷ 6 = 4."
+            },
+            {
+                id: 10,
+                subtes: "TIU",
+                subtesLabel: "TIU - Numerik (Soal Cerita)",
+                question: "Diketahui perbandingan umur Ayah dan Ibu adalah 5 : 4. Jika selisih umur mereka saat ini adalah 6 tahun, berapakah jumlah umur mereka 4 tahun yang akan datang?",
+                options: [
+                    "54 tahun",
+                    "58 tahun",
+                    "62 tahun",
+                    "66 tahun",
+                    "70 tahun"
+                ],
+                correct: 2, // C
+                explanation: "Selisih rasio = 5 - 4 = 1 bagian = 6 tahun. Umur Ayah sekarang = 5 × 6 = 30 tahun. Umur Ibu sekarang = 4 × 6 = 24 tahun. Jumlah umur 4 tahun lagi = (30 + 4) + (24 + 4) = 34 + 28 = 62 tahun."
+            },
+
+            // --- TKP (11 - 15) ---
+            {
+                id: 11,
+                subtes: "TKP",
+                subtesLabel: "TKP - Teknologi Informasi & Jejaring",
+                question: "Tim kerja Anda mendapat tugas menyusun laporan evaluasi tahunan menggunakan aplikasi analisis data baru yang belum pernah digunakan sebelumnya. Tenggat waktu pengumpulan tinggal 3 hari lagi, dan beberapa anggota tim mengeluh kesulitan mengoperasikannya. Sikap Anda adalah...",
+                options: [
+                    "Mengusulkan kepada atasan agar tetap menggunakan aplikasi lama yang sudah dikuasai tim.",
+                    "Mempelajari tutorial aplikasi baru tersebut secara mandiri terlebih dahulu, lalu membagikan panduan praktis kepada anggota tim.",
+                    "Mengerjakan bagian saya menggunakan aplikasi baru, sementara membiarkan anggota lain menggunakan cara manual.",
+                    "Meminta bagian IT kantor untuk mengerjakan pengolahan data tim kami agar selesai tepat waktu.",
+                    "Menunggu rekan kerja lain yang lebih paham teknologi untuk memulai pekerjaan terlebih dahulu."
+                ],
+                scores: [2, 5, 3, 1, 2],
+                explanation: "Poin 5 (Opsi B): Menunjukkan adaptabilitas tinggi terhadap teknologi baru sekaligus jiwa kolaboratif dengan membantu rekan tim agar target tercapai bersama."
+            },
+            {
+                id: 12,
+                subtes: "TKP",
+                subtesLabel: "TKP - Sosial Budaya",
+                question: "Anda ditempatkan di unit kerja baru yang mayoritas pegawainya berasal dari daerah dengan adat dan bahasa lokal yang berbeda dengan Anda. Saat rapat santai, mereka sering bercanda menggunakan bahasa daerah sehingga Anda merasa kurang nyambung. Bagaimana sikap Anda?",
+                options: [
+                    "Meminta mereka untuk selalu menggunakan Bahasa Indonesia di lingkungan kantor demi profesionalisme.",
+                    "Diam saja dan fokus pada pekerjaan masing-masing agar tidak terjadi kesalahpahaman.",
+                    "Mencoba mempelajari beberapa kosakata dasar bahasa daerah mereka dan ikut berbaur dengan hangat.",
+                    "Mengajukan mutasi ke unit kerja lain yang komposisi pegawainya lebih homogen.",
+                    "Membatasi interaksi hanya sebatas urusan pekerjaan formal saja."
+                ],
+                scores: [1, 3, 5, 1, 2],
+                explanation: "Poin 5 (Opsi C): Mencerminkan keterbukaan terhadap keberagaman budaya dan upaya aktif beradaptasi untuk membangun keharmonisan lingkungan kerja."
+            },
+            {
+                id: 13,
+                subtes: "TKP",
+                subtesLabel: "TKP - Anti Radikalisme",
+                question: "Seorang rekan kerja di ruangan Anda diam-diam sering membagikan tautan berita provokatif yang mendiskreditkan kebijakan pemerintah dan mengajak rekan lain untuk tidak mematuhi aturan tersebut di grup pesan non-formal kantor. Tindakan Anda adalah...",
+                options: [
+                    "Keluar dari grup tersebut agar tidak ikut terseret masalah di kemudian hari.",
+                    "Membiarkannya saja karena itu merupakan hak kebebasan berpendapat di luar jam kerja.",
+                    "Melaporkannya langsung ke pimpinan tertinggi agar segera diberikan sanksi pemecatan.",
+                    "Mengingatkannya secara personal dengan santun mengenai kode etik netralitas ASN dan meluruskan informasi dengan data resmi.",
+                    "Ikut menanggapi di grup dengan perdebatan keras agar rekan lain tahu bahwa ia salah."
+                ],
+                scores: [3, 1, 4, 5, 2],
+                explanation: "Poin 5 (Opsi D): Mengedepankan pendekatan persuasif, edukatif berbasis fakta resmi, dan menjaga kode etik ASN tanpa memicu konflik terbuka di grup."
+            },
+            {
+                id: 14,
+                subtes: "TKP",
+                subtesLabel: "TKP - Profesionalisme",
+                question: "Saat sedang fokus menyelesaikan laporan penting yang harus diserahkan sore ini, tiba-tiba atasan meminta Anda menggantikan rekan yang mendadak sakit untuk mempresentasikan materi di hadapan klien penting dalam waktu 30 menit. Apa yang Anda lakukan?",
+                options: [
+                    "Menolak secara halus karena laporan saya sendiri juga sangat mendesak dan tidak bisa ditinggalkan.",
+                    "Menerima tugas tersebut dengan siap, segera mempelajari poin inti materi presentasi, dan meminta perpanjangan waktu singkat untuk laporan jika diperlukan.",
+                    "Menerima tugas tersebut namun menyampaikan kepada klien bahwa presentasi mungkin kurang maksimal karena mendadak.",
+                    "Menyarankan atasan untuk menunjuk rekan lain yang jadwalnya lebih kosong hari ini.",
+                    "Menerima tugas presentasi tersebut dan menunda laporan tanpa memberi tahu atasan."
+                ],
+                scores: [2, 5, 2, 3, 1],
+                explanation: "Poin 5 (Opsi B): Menunjukkan fleksibilitas tinggi, kesiapan menghadapi tekanan, serta manajemen prioritas yang komunikatif dengan pimpinan."
+            },
+            {
+                id: 15,
+                subtes: "TKP",
+                subtesLabel: "TKP - Pelayanan Publik",
+                question: "Instansi Anda meluncurkan sistem layanan pengaduan berbasis daring (online). Namun, banyak masyarakat mengeluh di media sosial karena sistem sering mengalami gangguan (error) dan alur pengisiannya rumit. Sebagai staf di bagian layanan informasi, respons Anda adalah...",
+                options: [
+                    "Menjelaskan di media sosial bahwa sistem baru memang wajar mengalami kendala teknis.",
+                    "Mencatat seluruh keluhan masyarakat, menyampaikan masukan perbaikan kepada tim pengembang IT, serta memberikan panduan visual yang mudah dipahami pengguna.",
+                    "Mengarahkan masyarakat untuk datang langsung ke kantor saja jika mengalami kesulitan mengakses sistem daring.",
+                    "Menunggu instruksi resmi dari pimpinan sebelum memberikan tanggapan apa pun kepada masyarakat.",
+                    "Memblokir komentar-komentar negatif di media sosial instansi agar tidak merusak citra lembaga."
+                ],
+                scores: [2, 5, 3, 3, 1],
+                explanation: "Poin 5 (Opsi B): Proaktif menampung aspirasi masyarakat untuk perbaikan sistem jangka panjang sekaligus memberikan solusi praktis jangka pendek berupa panduan visual."
+            }
+        ];
+
+        // State Aplikasi
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let timerInterval = null;
+        let timeRemaining = 13 * 60 + 30; // 13 menit 30 detik (810 detik)
+
+        // Navigasi Tab Utama (Modul vs Tryout)
+        function switchTab(tab) {
+            const viewModul = document.getElementById('view-modul');
+            const viewTryout = document.getElementById('view-tryout');
+            const tabModul = document.getElementById('tab-modul');
+            const tabTryout = document.getElementById('tab-tryout');
+
+            if (tab === 'modul') {
+                viewModul.classList.remove('hidden');
+                viewTryout.classList.add('hidden');
+                tabModul.className = "px-3 py-2 sm:px-4 sm:py-2 rounded-xl text-sm font-semibold transition-all bg-blue-600 text-white shadow-sm flex items-center gap-2";
+                tabTryout.className = "px-3 py-2 sm:px-4 sm:py-2 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:bg-slate-800 hover:text-white flex items-center gap-2";
+            } else {
+                viewModul.classList.add('hidden');
+                viewTryout.classList.remove('hidden');
+                tabTryout.className = "px-3 py-2 sm:px-4 sm:py-2 rounded-xl text-sm font-semibold transition-all bg-blue-600 text-white shadow-sm flex items-center gap-2";
+                tabModul.className = "px-3 py-2 sm:px-4 sm:py-2 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:bg-slate-800 hover:text-white flex items-center gap-2";
+            }
+        }
+
+        // Filter Sub-Materi (TWK, TIU, TKP)
+        function filterMateri(type) {
+            document.querySelectorAll('.materi-panel').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`materi-${type}`).classList.remove('hidden');
+
+            document.querySelectorAll('.mat-btn').forEach(btn => {
+                btn.className = "mat-btn px-4 py-2 rounded-xl font-bold text-sm bg-white text-slate-600 hover:bg-slate-200 transition";
+            });
+            document.getElementById(`btn-mat-${type}`).className = "mat-btn px-4 py-2 rounded-xl font-bold text-sm bg-slate-900 text-white transition";
+        }
+
+        // Toggle Pembahasan di Halaman Modul
+        function togglePembahasan(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        // Mulai Simulasi Ujian CAT
+        function startExam() {
+            currentQuestionIndex = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            timeRemaining = 13 * 60 + 30;
+
+            document.getElementById('cat-intro').classList.add('hidden');
+            document.getElementById('cat-result').classList.add('hidden');
+            document.getElementById('cat-exam').classList.remove('hidden');
+
+            renderQuestion();
+            renderNumberGrid();
+            startTimer();
+        }
+
+        // Timer Mundur CAT
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            const display = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            const timerEl = document.getElementById('cat-timer');
+            timerEl.textContent = display;
+
+            if (timeRemaining <= 60) {
+                timerEl.classList.add('text-red-400', 'animate-pulse');
+            } else {
+                timerEl.classList.remove('text-red-400', 'animate-pulse');
+            }
+        }
+
+        // Render Soal Aktif
+        function renderQuestion() {
+            const q = questions[currentQuestionIndex];
+            const badge = document.getElementById('cat-badge-subtes');
+            
+            badge.textContent = q.subtesLabel;
+            if (q.subtes === 'TWK') {
+                badge.className = "px-3 py-1.5 rounded-xl bg-red-100 text-red-700 font-extrabold text-xs sm:text-sm";
+            } else if (q.subtes === 'TIU') {
+                badge.className = "px-3 py-1.5 rounded-xl bg-blue-100 text-blue-700 font-extrabold text-xs sm:text-sm";
+            } else {
+                badge.className = "px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold text-xs sm:text-sm";
+            }
+
+            document.getElementById('cat-current-num').textContent = currentQuestionIndex + 1;
+            document.getElementById('cat-total-num').textContent = questions.length;
+            document.getElementById('cat-question-text').innerHTML = q.question.replace(/\n/g, '<br>');
+
+            const optionsContainer = document.getElementById('cat-options-container');
+            optionsContainer.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            q.options.forEach((opt, idx) => {
+                const isSelected = userAnswers[currentQuestionIndex] === idx;
+                const btn = document.createElement('button');
+                btn.onclick = () => selectOption(idx);
+                btn.className = `w-full text-left p-3.5 sm:p-4 rounded-xl border transition-all flex items-start gap-3 ${
+                    isSelected 
+                    ? 'bg-blue-50 border-blue-600 ring-1 ring-blue-600 text-slate-900 font-semibold' 
+                    : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-700'
+                }`;
+
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${
+                        isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'
+                    }">${letters[idx]}</span>
+                    <span class="text-sm sm:text-base leading-snug pt-0.5">${opt}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Atur status tombol Sebelumnya / Lanjutkan
+            document.getElementById('btn-prev').disabled = currentQuestionIndex === 0;
+            const btnNext = document.getElementById('btn-next');
+            if (currentQuestionIndex === questions.length - 1) {
+                btnNext.innerHTML = `Selesai & Lihat Nilai <i class="fa-solid fa-check"></i>`;
+                btnNext.onclick = openFinishModal;
+            } else {
+                btnNext.innerHTML = `Simpan & Lanjutkan <i class="fa-solid fa-arrow-right"></i>`;
+                btnNext.onclick = nextQuestion;
+            }
+
+            renderNumberGrid();
+        }
+
+        // Pilih Opsi Jawaban
+        function selectOption(optionIndex) {
+            userAnswers[currentQuestionIndex] = optionIndex;
+            renderQuestion();
+        }
+
+        // Hapus Pilihan
+        function clearAnswer() {
+            userAnswers[currentQuestionIndex] = null;
+            renderQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            }
+        }
+
+        function jumpToQuestion(index) {
+            currentQuestionIndex = index;
+            renderQuestion();
+        }
+
+        // Render Grid Nomor Soal Ala BKN
+        function renderNumberGrid() {
+            const grid = document.getElementById('cat-number-grid');
+            grid.innerHTML = '';
+            let answeredCount = 0;
+
+            questions.forEach((_, idx) => {
+                const isAnswered = userAnswers[idx] !== null;
+                if (isAnswered) answeredCount++;
+                const isCurrent = idx === currentQuestionIndex;
+
+                const btn = document.createElement('button');
+                btn.onclick = () => jumpToQuestion(idx);
+                btn.textContent = idx + 1;
+                btn.className = `h-10 rounded-xl font-bold text-xs transition flex items-center justify-center ${
+                    isAnswered ? 'bg-emerald-500 text-white' : 'bg-red-500 text-white'
+                } ${isCurrent ? 'ring-2 ring-offset-2 ring-blue-600 scale-105' : 'opacity-90 hover:opacity-100'}`;
+                
+                grid.appendChild(btn);
+            });
+
+            document.getElementById('cat-answered-count').textContent = `${answeredCount}/${questions.length} Terjawab`;
+        }
+
+        // Modal Konfirmasi Selesai
+        function openFinishModal() {
+            const unanswered = userAnswers.filter(a => a === null).length;
+            const warnText = document.getElementById('modal-warning-text');
+            if (unanswered > 0) {
+                warnText.innerHTML = `Masih ada <strong class="text-red-600">${unanswered} soal</strong> yang belum Anda jawab. Apakah Anda yakin ingin mengakhiri ujian sekarang?`;
+            } else {
+                warnText.textContent = "Semua soal telah terjawab. Apakah Anda yakin ingin mengakhiri ujian dan melihat hasil evaluasi Passing Grade?";
+            }
+            document.getElementById('finish-modal').classList.remove('hidden');
+        }
+
+        function closeFinishModal() {
+            document.getElementById('finish-modal').classList.add('hidden');
+        }
+
+        // Hitung Skor & Tampilkan Hasil
+        function submitExam() {
+            closeFinishModal();
+            if (timerInterval) clearInterval(timerInterval);
+
+            let twkCorrect = 0;
+            let tiuCorrect = 0;
+            let tkpRawPoints = 0;
+
+            questions.forEach((q, idx) => {
+                const ans = userAnswers[idx];
+                if (ans !== null) {
+                    if (q.subtes === 'TWK' && ans === q.correct) twkCorrect++;
+                    if (q.subtes === 'TIU' && ans === q.correct) tiuCorrect++;
+                    if (q.subtes === 'TKP') tkpRawPoints += q.scores[ans];
+                }
+            });
+
+            // Konversi ke Skala Resmi BKN (TWK max 150, TIU max 175, TKP max 225)
+            const twkScore = Math.round((twkCorrect / 5) * 150);
+            const tiuScore = Math.round((tiuCorrect / 5) * 175);
+            const tkpScore = Math.round((tkpRawPoints / 25) * 225);
+            const totalScore = twkScore + tiuScore + tkpScore;
+
+            const passTWK = twkScore >= 65;
+            const passTIU = tiuScore >= 80;
+            const passTKP = tkpScore >= 166;
+            const isPassedAll = passTWK && passTIU && passTKP;
+
+            // Tampilkan Layar Hasil
+            document.getElementById('cat-exam').classList.add('hidden');
+            document.getElementById('cat-result').classList.remove('hidden');
+
+            // Update Kartu Skor
+            document.getElementById('res-twk-score').textContent = twkScore;
+            document.getElementById('res-tiu-score').textContent = tiuScore;
+            document.getElementById('res-tkp-score').textContent = tkpScore;
+            document.getElementById('res-total-score').textContent = totalScore;
+
+            setStatusBadge('res-twk-status', passTWK);
+            setStatusBadge('res-tiu-status', passTIU);
+            setStatusBadge('res-tkp-status', passTKP);
+
+            // Banner Kelulusan
+            const banner = document.getElementById('result-banner');
+            if (isPassedAll) {
+                banner.className = "rounded-2xl p-6 sm:p-8 text-white shadow-lg bg-gradient-to-r from-emerald-600 to-teal-700";
+                banner.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-3xl shrink-0">
+                            <i class="fa-solid fa-trophy text-amber-300"></i>
+                        </div>
+                        <div>
+                            <span class="px-3 py-1 bg-white/20 rounded-full text-xs font-bold uppercase tracking-wider">Status: MEMENUHI PASSING GRADE (P/L)</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Selamat! Anda Lulus Ambang Batas SKD</h2>
+                            <p class="text-emerald-100 text-sm mt-1">Seluruh subtes (TWK, TIU, TKP) melampaui nilai ambang batas PermenPAN-RB. Pertahankan konsistensi Anda!</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                banner.className = "rounded-2xl p-6 sm:p-8 text-white shadow-lg bg-gradient-to-r from-rose-600 to-red-700";
+                banner.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-3xl shrink-0">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <span class="px-3 py-1 bg-white/20 rounded-full text-xs font-bold uppercase tracking-wider">Status: BELUM MEMENUHI PASSING GRADE (TL)</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Terus Berlatih! Masih Ada Subtes di Bawah PG</h2>
+                            <p class="text-rose-100 text-sm mt-1">Pelajari kembali pembahasan di bawah ini untuk melihat letak kekeliruan dan tingkatkan kecepatan menjawab.</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            renderReviewList();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setStatusBadge(elId, passed) {
+            const el = document.getElementById(elId);
+            if (passed) {
+                el.textContent = "LULUS PG";
+                el.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700";
+            } else {
+                el.textContent = "TIDAK LULUS PG";
+                el.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-red-100 text-red-700";
+            }
+        }
+
+        // Render Pembahasan Setiap Soal di Layar Hasil
+        function renderReviewList() {
+            const container = document.getElementById('result-review-list');
+            container.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+
+            questions.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isTKP = q.subtes === 'TKP';
+                
+                let statusTag = '';
+                if (userAns === null) {
+                    statusTag = `<span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold">Tidak Dijawab (0 Poin)</span>`;
+                } else if (isTKP) {
+                    const earned = q.scores[userAns];
+                    statusTag = `<span class="px-2.5 py-1 rounded-lg ${earned === 5 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'} text-xs font-bold">Skor Anda: ${earned} / 5 Poin</span>`;
+                } else {
+                    const isRight = userAns === q.correct;
+                    statusTag = isRight 
+                        ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700 text-xs font-bold"><i class="fa-solid fa-check mr-1"></i>Benar (+5)</span>`
+                        : `<span class="px-2.5 py-1 rounded-lg bg-red-100 text-red-700 text-xs font-bold"><i class="fa-solid fa-xmark mr-1"></i>Salah (0)</span>`;
+                }
+
+                let optionsHtml = '';
+                q.options.forEach((opt, oIdx) => {
+                    const isUserChoice = userAns === oIdx;
+                    let itemStyle = "border-slate-200 bg-white text-slate-700";
+                    let extraBadge = "";
+
+                    if (isTKP) {
+                        const pt = q.scores[oIdx];
+                        if (pt === 5) {
+                            itemStyle = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+                        } else if (isUserChoice) {
+                            itemStyle = "border-amber-500 bg-amber-50 text-amber-900 font-semibold";
+                        }
+                        extraBadge = `<span class="ml-auto text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600 shrink-0">${pt} Poin</span>`;
+                    } else {
+                        if (oIdx === q.correct) {
+                            itemStyle = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+                            extraBadge = `<span class="ml-auto text-xs font-bold text-emerald-700 shrink-0"><i class="fa-solid fa-circle-check"></i> Kunci</span>`;
+                        } else if (isUserChoice && oIdx !== q.correct) {
+                            itemStyle = "border-red-500 bg-red-50 text-red-900 font-semibold";
+                            extraBadge = `<span class="ml-auto text-xs font-bold text-red-700 shrink-0"><i class="fa-solid fa-circle-xmark"></i> Jawaban Anda</span>`;
+                        }
+                    }
+
+                    if (isUserChoice && isTKP) {
+                        extraBadge = `<span class="ml-auto text-xs font-bold px-2 py-0.5 rounded bg-blue-600 text-white shrink-0">Pilihan Anda (${q.scores[oIdx]} Poin)</span>`;
+                    }
+
+                    optionsHtml += `
+                        <div class="p-3 rounded-xl border ${itemStyle} text-sm flex items-center gap-3">
+                            <span class="font-extrabold">${letters[oIdx]}.</span>
+                            <span>${opt}</span>
+                            ${extraBadge}
+                        </div>
+                    `;
+                });
+
+                const card = document.createElement('div');
+                card.className = "p-5 rounded-2xl border border-slate-200 bg-slate-50/40 space-y-3";
+                card.innerHTML = `
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600">Soal #${idx + 1} • ${q.subtesLabel}</span>
+                        ${statusTag}
+                    </div>
+                    <p class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed">${q.question.replace(/\n/g, '<br>')}</p>
+                    <div class="space-y-2 pt-1">${optionsHtml}</div>
+                    <div class="p-3.5 rounded-xl bg-blue-50/80 border border-blue-100 text-sm text-slate-700">
+                        <strong class="text-blue-800"><i class="fa-solid fa-book-open mr-1"></i> Pembahasan:</strong> ${q.explanation}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function resetExam() {
+            document.getElementById('cat-result').classList.add('hidden');
+            document.getElementById('cat-intro').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
